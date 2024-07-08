@@ -1,4 +1,4 @@
-## $Introduction$
+## Introduction
 Transmission line outage is an event that can lead to detrimental consequences. While the effect of outage
 ranges from trivial utilities, such as local street lampposts outage, it can lead to disastrous impacts especially over a long ranges of time.
 
@@ -16,8 +16,8 @@ Since data retrieval can be inconvenient, as well as infeasible due to unavailab
 
 The first relates to avoiding repetitiveness since this has been covered in [1]. The second relates to inclusivity where these models are expected to be modified to fit all scenario imagined, not just LiDAR. This is why a MATLAB live script, which contains all of these equations with their respective documentation, already exists. Each parameter mentioned in each of the five models has a UI (user interface) to be tweaked. With that stated, this paper does not claim the presented models to be perfectly accurate since models can always be improved. Once those five models are obtained, they are analyzed in terms of accuracy.
 
-## $Mathematical Models$
-### $Overview$
+## Mathematical Models
+### Overview
 In order to see the relevance of those five mathematical models, the following equations are presented [1]:
 
 $$
@@ -92,7 +92,7 @@ $$
 
 Although the model can be further simplified, it is left as such to be better understood and tweaked. By multiplying the two parts, one for height and the other for centerline distance across both defined ranges, this results in a 3-dimentional shape that only peaks when both inputs are 20m as shown in the bottom histogram of figure 5.
 
-## $Discussion$
+## Discussion
 The purpose behind each mathematical model is to represent the desired graph alongside the desired range. As
 opposed to only the start and end points of a model, the plot is expected to match the same points across that range. Otherwise, the model would be inaccurate to the original data.
 
@@ -104,6 +104,7 @@ intersect at 65m.
 For a dataset the size of size 120m, an intersection difference of 18m is significant. Therefore, what is desired is a model ‘skeleton’ that combines portions of an exponential and slope, to ultimately use as a foundation to add further details. This skeleton would need to gradually transition, similar to how an exponential function would, only to stay constant with a slope at a specified point. Although this can be easily accomplished with limits, this paper aims to avoid limits due to difficulty in manual implementation.
 
 Thus, the following skeleton is produced:
+
 $$
 y(x) = \sum_{i=1}^j \frac{1}{2 \cdot \gamma} \cdot  \left(|x + \phi(i - j) - \mu| + x + \phi(i - j) - \mu\right)
 $$
@@ -124,7 +125,7 @@ $$
 From observation, plotting this simplified model yields only the positive portion of the slope equation where all negative values become zero. This is what is required in this paper since tree height and distance to centerline cannot be negative values. The constant ‘2’ simply divides the equation to retrieve unit slope of one, since it is a duplicate of itself. In figure 6, the model skeleton presents a curve that can be
 potentially used as a basis to add on, ultimately to improve accuracy of models for $𝐹_{𝐷𝑆}(𝐷_𝑖)$ and $𝐹_{𝐻𝑆}(𝐻_𝑖)$. As for the bumps, PDF functions additions can be added appropriately to include precise details.
 
-## $Conclusion$
+## Conclusion
 In order to reduce transmission line outage, LiDAR data is utilized to examine the impact trees have on shielding transmission line conductors from thunder strikes.
 
 To calculate the number of lightning strikesterminating on transmission line structures and conductors, LiDAR data is required. Therefore, this paper focuses on mathematically model five LiDAR parameters to avoid data retrieval inconvenience while allowing variable flexibility due to the nature of equations.
@@ -137,8 +138,22 @@ parameters yield the optimal transmission lines shielding from lightning strikes
 
 With that, by determining the ideal tree parameters and density for a specific setting, sensors can be implemented to report back to a smart grid-based system in the case of tree parameter breach.
 
+## Figures
+<div align="center">
+<img src="https://github.com/EngrIbrahimAdnan/LightningStrikeTransmissionModels/assets/123921774/ff1f068f-37b8-41ad-8424-792b1bd86b1a">
 
+![image](https://github.com/EngrIbrahimAdnan/LightningStrikeTransmissionModels/assets/123921774/cae1d6d6-7c8c-49c9-b314-a31f028837a4)
 
-## $References$
+![image](https://github.com/EngrIbrahimAdnan/LightningStrikeTransmissionModels/assets/123921774/faa219f8-b56b-492e-b131-146b0aea296f)
+
+![image](https://github.com/EngrIbrahimAdnan/LightningStrikeTransmissionModels/assets/123921774/e37bbbf5-b45a-4e13-a66c-fcb1e6592bac)
+
+![image](https://github.com/EngrIbrahimAdnan/LightningStrikeTransmissionModels/assets/123921774/a40cfab2-d14d-4409-a1e1-b91580bd0643)
+
+![image](https://github.com/EngrIbrahimAdnan/LightningStrikeTransmissionModels/assets/123921774/c5e69d22-79bb-4f57-b912-93a3c569811c)
+
+</div>
+
+## References
 1. H. Ahmadi, M. Armstrong and A. Tavighi, (2018). “Quantifying the Shielding Effect of Trees Against Lightning Strikes for Power Transmission Lines”, 2018 IEEE Canadian Conference on Electrical & Computer Engineering (CCECE), Quebec, QC, Canada, pp. 1-5. http://doi.org//10.1109/CCECE.2018.8447591
 
