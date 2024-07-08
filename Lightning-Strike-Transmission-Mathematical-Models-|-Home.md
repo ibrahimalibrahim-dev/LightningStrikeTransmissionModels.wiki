@@ -1,3 +1,5 @@
+![image](https://github.com/EngrIbrahimAdnan/LightningStrikeTransmissionModels/assets/123921774/3e4ca9b3-5049-446e-beff-a4b4a3b483e9)
+
 ## Introduction
 Transmission line outage is an event that can lead to detrimental consequences. While the effect of outage
 ranges from trivial utilities, such as local street lampposts outage, it can lead to disastrous impacts especially over a long ranges of time.
