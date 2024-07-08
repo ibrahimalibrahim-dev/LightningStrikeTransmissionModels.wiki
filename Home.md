@@ -28,6 +28,28 @@ $$
 N_{total}^C = \sum_{i=1}^{N_H} \sum_{j=1}^{N_D} F_{HC}(H_i) \frac{F_{DC}(D_j)}{F_{DC}(D_0)} P^{HD}(H_i, D_j)
 $$
 
+where $N_{total}^S$ and $N_{total}^C$ are the total number of flashes terminating on structures and onductors, respectively, across all tree heights and tree distances to centerline in a particular dataset. Aside from $N_{total}^S$ and $N_{total}^C$, all other variables are dataset extracted. In other words, $N_{total}^S$ and $N_{total}^C$ are the only ones that have formulas. The rest of them are substituted directly from a dataset.
+
+$𝑁_H$ and $𝑁_𝐷$ are parameters used as indexes in the dataset of interest. $𝑁_𝐻$ is the index for different tree heights while $𝑁_𝐷$ is for trees' distance to centerline. For reference, figure 1 showcases the tree distance to centerline.
+
+$𝐹_{𝐻𝑆}(𝐻_𝑖)$ and $𝐹_{𝐻𝐶}(𝐻_i)$ are the number of flashes collected by structures and conductors, respectively, per tree height in a year’s span. As opposed to $N_{total}^S$ and $N_{total}^C$, $𝐹_{𝐻𝑆}(𝐻_𝑖)$ and $𝐹_{𝐻𝐶}(𝐻_i)$ are locked at a tree distance to centerline of 40m.
+
+Similarly, $𝐹_{DS}(D_j)$ and $𝐹_{DC}(D_j)$ are the number of flashes collected by structures and conductors, respectively, per tree distance to centerline in the dataset. These parameters are fixed at a tree height of 25m and density of 8 trees per span, 4 trees on each side.
+
+Lastly, $𝑃_{𝐻𝐷}(𝐻_i, 𝐷_𝑗)$ is the frequency of occurrence per each tree height and tree distance to centerline in the dataset of interest.
+
+### $𝐹_{𝐻𝑆}(𝐻_𝑖)$ and $𝐹_{𝐻𝐶}(𝐻_i)$
+
+These two variables are presented in figure 2. Since these parameters’ impact diminishes for all trees/span/side greater than 10, this factor is neglected [1].
+
+In this case, only two factors remain: tree height and Flash/100km/Year. This explains why only height is
+considered in this case. As a result, these two variables reduce from 3-dimensional down to 2-dimensional.
+
+Therefore, the objective is to create two 2-dimensional mathematical models that roughly mimic the graphs for $𝐹_{𝐻𝑆}(𝐻_𝑖)$ and $𝐹_{𝐻𝐶}(𝐻_i)$ alongside the same tree height range.
+The following models are presented:
+
+
+
 $$
 F_{HS}(H_i) = \frac{3.9}{(1.03)^{4(H_i - 10)}}
 $$
