@@ -48,8 +48,6 @@ considered in this case. As a result, these two variables reduce from 3-dimensio
 Therefore, the objective is to create two 2-dimensional mathematical models that roughly mimic the graphs for $𝐹_{𝐻𝑆}(𝐻_𝑖)$ and $𝐹_{𝐻𝐶}(𝐻_i)$ alongside the same tree height range.
 The following models are presented:
 
-
-
 $$
 F_{HS}(H_i) = \frac{3.9}{(1.03)^{4(H_i - 10)}}
 $$
@@ -57,6 +55,14 @@ $$
 $$
 F_{HC}(H_i) = \frac{6.5}{(1.02)^{4(H_i - 10)}}
 $$
+
+
+By graphing these models across the same tree heights specified in figure 2 (i.e., 10m to 40m), they yield a good approximation of how many flashes are collected, as shown in figure 3.
+
+These models moderately validate the number of flashes collected by structures and conductors, whereby the number of flashes/100km/Year peak at 3.9 (for $𝐹_{𝐻𝑆}(𝐻_i)$ ) and 6.5 (for $𝐹_{𝐻𝐶}(𝐻_𝑖)$ ) at tree heights of 10m and diminishes to 0 (for $𝐹_{𝐻𝑆}(𝐻_𝑖)$ ) and 0.5 (for $𝐹_{𝐻𝐶}(𝐻_𝑖)$ ) at a tree height of 40m, analogous to the paper.
+
+### $𝐹_{𝐷𝑆}(𝐷_𝑖)$ and $𝐹_{𝐷𝐶}(𝐷_𝑖)$
+The top graph in Figure 4 presents these variables. parameters. Similar to $𝐹_{𝐻𝑆}(𝐻_𝑖)$ and $𝐹_{𝐻𝐶}(𝐻_𝑖)$ , two mathematical models are presented to mimic the graphs for $𝐹_{𝐷𝑆}(𝐷_𝑖)$ and $𝐹_{𝐷𝐶}(𝐷_𝑖)$ alongside the same distance to centerline range:
 
 $$
 F_{DS}(D_i) = \frac{1.7}{(1.03)^{100 - D_i}} + 2.2
@@ -66,13 +72,43 @@ $$
 F_{DC}(D_i) = \frac{13.5}{(1.03)^{120 - D_i}} + 0.2
 $$
 
+By substituting similar distances to centerline, the number of flashes/100km/Year closely mirrors the original graph as shown in the bottom graph of Figure 4.
+
+It should be noted that while the top graph ranges from 20 to 120 along the ‘distance to centerline’ and 0 to 9 along the ‘Flashes/100km/Year’, the bottom graph only ranges from 20m to 100m along the x-axis and 0 to 8 along the y-axis.
+
+Although this may seem minuscule to point out, this range difference can hide the fact that at 20m and 100m, the models correspond to the paper’s $𝐹_{𝐷𝑆}(𝐷_𝑖)$ and $𝐹_{𝐷𝐶}(𝐷_𝑖)$.
+
+### $𝑃_{𝐻𝐷}(𝐻_𝑖,𝐷_𝑗)$
+The frequency of occurrence $𝑃_{𝐻𝐷}(𝐻_𝑖,𝐷_𝑗)$ is presented in the top histogram of figure 5. Unlike with other parameters, remodeling 3-dimensional histograms into mathematical models should be done with consideration since three parameters are at play. 
+
+From the top graph in figure 5, it can be seen that $𝑃_{𝐻𝐷}(𝐻_𝑖,𝐷_𝑗)$ only peaks when both tree height and distance to centerline are at 20m, coincidentally. Although it is difficult pinpoint the number of occurrences for the peak, the frequency of occurrence is not crucially important in terms of the exact number since it is supposed to be a percentage.
+
+Therefore, let the peak be at 100%. Therefore, the objective is to design a model that only peaks according to those specifics. The mathematical model for this parameter is obtained by multiplying two PDFs (Probability Density Function) as follows:
+
+
 $$
 P^{HD}(H_i, D_j) = \frac{1}{4} \cdot \frac{1}{0.1995 \sqrt{2\pi}} e^{-\frac{1}{2100}\left(\frac{H_i - 20}{0.1995}\right)^2} \cdot \frac{1}{0.1995 \sqrt{2\pi}} e^{-\frac{1}{2100}\left(\frac{D_j - 20}{0.1995}\right)^2}
 $$
 
+Although the model can be further simplified, it is left as such to be better understood and tweaked. By multiplying the two parts, one for height and the other for centerline distance across both defined ranges, this results in a 3-dimentional shape that only peaks when both inputs are 20m as shown in the bottom histogram of figure 5.
+
+### Discussion
+The purpose behind each mathematical model is to represent the desired graph alongside the desired range. As
+opposed to only the start and end points of a model, the plot is expected to match the same points across that range. Otherwise, the model would be inaccurate to the original data.
+
+Starting with $𝐹_{𝐻𝐶}(𝐻_𝑖)$ and $𝐹_{𝐻𝑆}(𝐻_𝑖)$, $𝐹_{𝐻𝐶}(𝐻_𝑖)$ appears to resemble an exponential function shown in figure 2. Aside from the minimal jitter present in that figure, the model presented in figure 3 is considered an accurate model by comparing the two plots.
+
+However, for 𝐹𝐻𝑆(𝐻𝑖) in figure 2, the graph resembles a typical slope, except for the range between 0 and 40 where it resembles an exponential curve. Similarly, for $𝐹_{𝐷𝐶}(𝐷_𝑖)$ and $𝐹_{𝐷𝑆}(𝐷_𝑖)$ , the model for $𝐹_{𝐷𝑆}(𝐷_𝑖)$ seem to correspond extremely well to the paper’s plot in part b of figure 4. In the contrary, the model for $𝐹_{𝐷𝐶}(𝐷_𝑖)$ does not seem to correspond well to the paper’s plot. To illustrate the inaccuracy of $𝐹_{𝐷𝐶}(𝐷_𝑖)$ , while the paper’s curves intersect at roughly 47m distance to centerline, the models
+intersect at 65m. 
+
+For a dataset the size of size 120m, an intersection difference of 18m is significant. Therefore, what is desired is a model ‘skeleton’ that combines portions of an exponential and slope, to ultimately use as a foundation to add further details. This skeleton would need to gradually transition, similar to how an exponential function would, only to stay constant with a slope at a specified point. Although this can be easily accomplished with limits, this paper aims to avoid limits due to difficulty in manual implementation.
+
+Thus, the following skeleton is produced:
 $$
 y(x) = \sum_{i=1}^j \frac{1}{2 \cdot \gamma} \cdot  \left(|x + \phi(i - j) - \mu| + x + \phi(i - j) - \mu\right)
 $$
+
+
 
 $$
 y(x) = \frac{1}{2} \left( |x| + x \right)
